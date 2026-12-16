@@ -3,7 +3,9 @@
 # Base source: /mnt/f/nvm/versions/node/v24.19.0/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-web-app/presets/standard.patch.yml
 # Base SHA256: e40bb192ed3b835312c2acd2ccd64d3bc4b85f80a7bc95b132cb18fbee190b5d
 # Synced: 2026-12-11T18:08:01Z
-# Intentional delta: identity/display fields and the conditional TASKS.md persona line.
+# Intentional delta: identity/display fields and the conditional TASKS.md persona line;
+# muse-ember-1.1:free summary route via nvidia (2026-12-16, compaction-basic modelPolicies);
+# tool-office disabled in project sessions (carried from the deployed profile, 2026-12-16).
 - insert:
     - id: preset-project-standard
       name: '@deepseek-ai/dsh-agent-preset'
@@ -85,6 +87,14 @@
             config:
               - id: compaction-basic
                 name: '@deepseek-ai/dsh-compaction-basic'
+                # Intentional delta 2026-12-16: rate-limited openrouter free-pool
+                # summaries route to nvidia (stable key) instead of the 429 pool.
+                config:
+                  modelPolicies:
+                    - provider: openrouter
+                      model: meta/muse-ember-1.1:free
+                      summarizationProvider: nvidia
+                      summarizationModel: nvidia/nemotron-3.5-lightning-30b-a3b
               - id: command-compact
                 name: '@deepseek-ai/dsh-command-compact'
               - id: tool-result-pruner
@@ -136,6 +146,7 @@
             name: '@deepseek-ai/dsh-tool-present'
           - id: tool-office
             name: '@deepseek-ai/dsh-tool-office'
+            disabled: true
           - id: tool-plugin-manager
             name: '@deepseek-ai/dsh-plugin-manager/tools'
             disabled: !!js "!ctx.get('profileContext')"
