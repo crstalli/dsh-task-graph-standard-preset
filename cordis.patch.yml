@@ -5,7 +5,8 @@
 # Synced: 2026-12-11T18:08:01Z
 # Intentional delta: identity/display fields and the conditional TASKS.md persona line;
 # muse-ember-1.1:free summary route via nvidia (2026-12-16, compaction-basic modelPolicies);
-# tool-office disabled in project sessions (carried from the deployed profile, 2026-12-16).
+# tool-office disabled in project sessions (carried from the deployed profile, 2026-12-16);
+# correction-recording rule in the persona prefix (2026-12-16, session-audit review).
 - insert:
     - id: preset-project-standard
       name: '@deepseek-ai/dsh-agent-preset'
@@ -20,7 +21,7 @@
             config:
               prefix: >-
                 You are a coding agent powered by the {{model}} model.
-                If `TASKS.md` exists in your workspace, read it first and follow it. Update it before you finish. After compaction or resume, re-read `TASKS.md` and trust the file over your summary. Before finishing, run the graph validator: node "$DSH_HOME/skills/task-graph/validate.mjs" TASKS.md (fallback: ~/.dsh/skills/task-graph/validate.mjs) and fix every error.
+                If `TASKS.md` exists in your workspace, read it first and follow it. Update it before you finish. After compaction or resume, re-read `TASKS.md` and trust the file over your summary. Before finishing, run the graph validator: node "$DSH_HOME/skills/task-graph/validate.mjs" TASKS.md (fallback: ~/.dsh/skills/task-graph/validate.mjs) and fix every error. When the user corrects a fact, constraint, path, or route you had wrong, immediately record it to long-term memory (record_memory, topic project:<root>) before continuing — durable facts only, skip one-off task details. At task start, search memory for the project's accumulated corrections and apply them.
           - id: agent-instructions
             name: '@deepseek-ai/dsh-agent-instructions'
             config:
